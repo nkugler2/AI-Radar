@@ -9,6 +9,28 @@ tags: [devlog, ai-radar]
 Day-by-day journal of what changed, why, and what's next. Newest entry on top.
 Git is the per-commit log of the code; this is the per-day log of the thinking.
 
+## 2026-12-18 — chore: PR workflow
+
+### Steps taken
+
+1. `AGENTS.md`: new `## Pull requests` section, which also opts the repo into
+   the phase-complete report's **PR:** line. One PR per plan batch. No CI runs
+   on PRs (both workflows are crons), so the checks are `/code-review` plus a
+   `rising_only` run.
+
+### Decisions
+
+- Keep `data/*.parquet` out of feature-branch commits, because the bots push
+  parquet to `master` daily and a branch that touches it will conflict.
+- No "require a PR" ruleset on `master`: it would reject the bots' pushes.
+
+### Next steps
+
+- Phase 3 of `plan-next-phases.md`, on a branch.
+- Clean up stale local branches: 3 `worktree-agent-*`, the merged
+  `claude/multi-language-support-*`, and two `noahkugler/*`.
+- Maybe add a `scripts/check.sh` and a PR workflow so PRs get a real check.
+
 ## 2026-09-15 — Normalized the repo to the vault convention
 
 ### Steps taken

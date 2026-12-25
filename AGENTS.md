@@ -67,6 +67,25 @@ uv run streamlit run dashboard/app.py    # dashboard
 Requires `.env` with `GITHUB_TOKEN=…` (classic PAT, `public_repo` scope).
 Never commit `.env`.
 
+## Pull requests
+
+Feature work lands on `master` through PRs: one branch per plan batch, named
+`<type>/<slug>` (e.g. `feat/phase-3-<topic>`). The phase-complete report's
+**PR:** line says what to do next; these are the facts it uses.
+
+- Default branch `master`. **No CI runs on PRs**, because both workflows are
+  cron jobs. The checks step is local: `/code-review`, plus a
+  `uv run python main.py --mode rising_only` run whose result goes in the PR
+  body.
+- **The cron bots push to `master` daily** (`chore: auto-update parquet`,
+  touching only `data/*.parquet`), so `master` moves under every branch.
+- **Keep `data/*.parquet` out of feature-branch commits.** A local pipeline run
+  rewrites them, and committing that on a branch guarantees a conflict with the
+  bots. If they show as modified, the PR line tells Noah to discard them
+  (`git checkout -- data/`) before committing.
+- Don't add a "require a pull request" ruleset to `master`. The bots push
+  straight to it and would be rejected.
+
 ## Gotchas (learned the hard way — see [notes/DEVLOG.md](notes/DEVLOG.md))
 
 - **GitHub rate limits** bite on deep runs; READMEs are cached with a TTL so
